@@ -14,7 +14,11 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->boolean('is_completed')->default(false);
             $table->date('due_date')->nullable();
-            $table->foreignId('list_id')->constrained('lists')->onDelete('cascade'); // reference 'lists'
+
+            // Ensure both of these foreign keys exist:
+            $table->foreignId('list_id')->constrained('lists')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            //$table->foreignId('list_id')->constrained('lists')->onDelete('cascade'); // reference 'lists'
             $table->timestamps();
         });
     }

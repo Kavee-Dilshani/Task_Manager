@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TaskList extends Model
 {
+    // Ensure your database table is actually named 'lists'
     protected $table = 'lists';
 
     protected $fillable = [
@@ -18,7 +19,7 @@ class TaskList extends Model
 
     public function tasks(): HasMany
     {
-        return $this->hasMany(Task::class, 'list_id'); // specify correct foreign key
+        return $this->hasMany(Task::class, 'list_id');
     }
 
     public function user(): BelongsTo

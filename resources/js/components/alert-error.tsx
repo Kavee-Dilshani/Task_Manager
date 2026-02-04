@@ -1,5 +1,5 @@
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircleIcon } from 'lucide-react';
+import { useEffect } from 'react';
+import { useNotification } from '@/hooks/use-notification';
 
 export default function AlertError({
     errors,
@@ -8,17 +8,15 @@ export default function AlertError({
     errors: string[];
     title?: string;
 }) {
-    return (
-        <Alert variant="destructive">
-            <AlertCircleIcon />
-            <AlertTitle>{title || 'Something went wrong.'}</AlertTitle>
-            <AlertDescription>
-                <ul className="list-inside list-disc text-sm">
-                    {Array.from(new Set(errors)).map((error, index) => (
-                        <li key={index}>{error}</li>
-                    ))}
-                </ul>
-            </AlertDescription>
-        </Alert>
-    );
+    const { showError } = useNotification();
+
+    useEffect(() => {
+        if (errors && errors.length > 0) {
+            const errorMessage = Array.from(new Set(errors)).join('\n');
+            showError(`${title || 'Please check the following:'}\n${errorMessage}`);
+        }
+    }, [errors, title, showError]);
+
+    // Return null since we're using toast notifications
+    return null;
 }

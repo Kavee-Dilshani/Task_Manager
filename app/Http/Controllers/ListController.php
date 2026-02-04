@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\TaskList;
+use App\Models\Task;
 
 class ListController extends Controller
 {
@@ -86,6 +87,6 @@ class ListController extends Controller
     public function destroy(TaskList $list)
     {
         $list->delete();
-        return redirect()->route('lists.index')->with('LIst Deleted successfully');
+        return redirect()->route('lists.index')->with('success', 'List deleted successfully');
     }
 }

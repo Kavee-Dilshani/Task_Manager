@@ -23,7 +23,7 @@ export default function Index({ tasks = { data: [], links: [] }, filters, list, 
 
   const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
-    { title: 'My Lists', href: '/lists' },
+    { title: 'My Tasks', href: '/tasks' },
   ];
 
   const { data, setData, post, processing, reset, errors } = useForm({
